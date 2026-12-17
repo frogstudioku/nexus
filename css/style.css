@@ -1,0 +1,239 @@
+
+    * {
+      box-sizing: border-box;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Inter", sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      overflow: hidden;
+      background-color: #2b2623;
+      user-select: none;
+    }
+
+    /* Custom Scrollbar for Glass Panels */
+    .glass-scroll::-webkit-scrollbar {
+      width: 5px;
+      height: 5px;
+    }
+    .glass-scroll::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    .glass-scroll::-webkit-scrollbar-thumb {
+      background: rgba(255, 255, 255, 0.22);
+      border-radius: 9999px;
+    }
+    .glass-scroll::-webkit-scrollbar-thumb:hover {
+      background: rgba(255, 255, 255, 0.38);
+    }
+
+    /* visionOS Specular Glass Surfaces */
+    .vision-glass-window {
+      background: linear-gradient(
+        145deg,
+        rgba(96, 89, 82, 0.46) 0%,
+        rgba(74, 68, 63, 0.42) 50%,
+        rgba(86, 78, 71, 0.48) 100%
+      );
+      backdrop-filter: blur(42px) saturate(165%);
+      -webkit-backdrop-filter: blur(42px) saturate(165%);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      box-shadow:
+        0 32px 80px -12px rgba(0, 0, 0, 0.45),
+        inset 0 1px 1px rgba(255, 255, 255, 0.45),
+        inset 0 -1px 1px rgba(255, 255, 255, 0.12);
+    }
+
+    .vision-sidebar-tint {
+      background: rgba(58, 53, 49, 0.28);
+      border-right: 1px solid rgba(255, 255, 255, 0.14);
+    }
+
+    .vision-glass-dock {
+      background: linear-gradient(
+        180deg,
+        rgba(105, 98, 91, 0.48) 0%,
+        rgba(78, 72, 67, 0.45) 100%
+      );
+      backdrop-filter: blur(34px) saturate(170%);
+      -webkit-backdrop-filter: blur(34px) saturate(170%);
+      border: 1px solid rgba(255, 255, 255, 0.34);
+      box-shadow:
+        0 24px 50px rgba(0, 0, 0, 0.38),
+        inset 0 1px 1px rgba(255, 255, 255, 0.5);
+    }
+
+    .vision-pill-input {
+      background: rgba(46, 42, 39, 0.38);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.18);
+      transition: all 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .vision-pill-input:focus-within {
+      background: rgba(38, 35, 32, 0.52);
+      border-color: rgba(255, 255, 255, 0.38);
+      box-shadow:
+        inset 0 2px 6px rgba(0, 0, 0, 0.22),
+        0 0 0 3px rgba(255, 255, 255, 0.08);
+    }
+
+    /* visionOS Eye-Tracking Hover Platter Effect */
+    .vision-hover-btn {
+      position: relative;
+      transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .vision-hover-btn:hover {
+      background: rgba(255, 255, 255, 0.24);
+      box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.45), 0 4px 14px rgba(0, 0, 0, 0.15);
+      transform: scale(1.04);
+    }
+    .vision-hover-btn:active {
+      transform: scale(0.96);
+    }
+
+    .vision-chat-row {
+      transition: all 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .vision-chat-row:hover:not(.active-chat) {
+      background: rgba(255, 255, 255, 0.11);
+    }
+    .vision-chat-row.active-chat {
+      background: rgba(255, 255, 255, 0.22);
+      box-shadow:
+        inset 0 1px 1px rgba(255, 255, 255, 0.35),
+        0 6px 20px rgba(0, 0, 0, 0.12);
+    }
+
+    /* Incoming & Outgoing Bubbles */
+    .bubble-incoming {
+      background: rgba(255, 255, 255, 0.26);
+      backdrop-filter: blur(18px);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+    }
+
+    .bubble-outgoing {
+      background: linear-gradient(135deg, #2ed158 0%, #24b84a 100%);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      box-shadow: 0 6px 20px rgba(36, 184, 74, 0.28);
+    }
+
+    .bubble-outgoing-blue {
+      background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      box-shadow: 0 6px 20px rgba(37, 99, 235, 0.28);
+    }
+
+    .bubble-outgoing-purple {
+      background: linear-gradient(135deg, #a855f7 0%, #7e22ce 100%);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      box-shadow: 0 6px 20px rgba(126, 34, 206, 0.28);
+    }
+
+    .sticker-card {
+      background: rgba(110, 102, 95, 0.38);
+      backdrop-filter: blur(24px);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      box-shadow:
+        0 12px 28px rgba(0, 0, 0, 0.18),
+        inset 0 1px 1px rgba(255, 255, 255, 0.35);
+    }
+
+    /* Spatial Window Bar at Bottom */
+    .window-grab-pill {
+      background: rgba(255, 255, 255, 0.65);
+      backdrop-filter: blur(12px);
+      transition: all 0.25s ease;
+    }
+    .window-grab-pill:hover {
+      background: rgba(255, 255, 255, 0.95);
+      transform: scaleX(1.06);
+    }
+
+    /* Subtle Floating Animation */
+    @keyframes spatialFloat {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-4px); }
+    }
+    .spatial-float {
+      animation: spatialFloat 7s ease-in-out infinite;
+    }
+
+    @keyframes popIn {
+      0% { opacity: 0; transform: scale(0.92) translateY(8px); }
+      100% { opacity: 1; transform: scale(1) translateY(0); }
+    }
+    .animate-pop-in {
+      animation: popIn 0.24s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+  :root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html,body{height:100%}
+body.h-screen{height:100%}
+
+
+.vision-glass-dock{background:rgba(28,25,23,.72)!important;backdrop-filter:blur(50px);max-height:94vh;overflow-y:auto;scrollbar-width:none;gap:12px!important}
+.vision-glass-dock nav{gap:16px!important;padding-bottom:4px}
+.vision-glass-dock nav button{position:relative;width:44px;height:44px;border-radius:99px;display:flex;align-items:center;justify-content:center;flex-shrink:0;-webkit-touch-callout:none}
+.vision-glass-dock nav svg{width:22px!important;height:22px!important}
+.vision-glass-dock nav button:not(.bg-white){color:rgba(255,255,255,.6)!important}
+.dock-nav-btn.bg-white{color:#000!important}
+.dock-nav-btn.bg-white svg{stroke-width:2.5}
+.dock-nav-btn.bg-white::before{content:'';position:absolute;left:-8px;width:3px;height:22px;border-radius:3px;background:#fff}
+.dock-nav-btn.bg-white::after,.vision-glass-dock .tip::after{content:attr(data-label);position:absolute;bottom:-13px;font-size:9px;font-weight:600;color:#fff;white-space:nowrap}
+#dock-user-avatar{display:block}
+.av-big{width:54px!important;height:54px!important}
+.dock-line{width:36px!important;height:2px!important;background:rgba(255,255,255,.4)!important;flex-shrink:0}
+#chat-badge{position:absolute;top:2px;right:2px;min-width:10px;height:10px;border-radius:9px;background:#fa5151;color:#fff;font-size:9px;line-height:14px;font-weight:700}
+#chat-badge.num{height:14px;min-width:14px}
+.env-scroll{max-width:56vw;overflow-x:auto;scrollbar-width:none;white-space:nowrap}
+.env-scroll>*{flex-shrink:0}
+.env-scroll.more{-webkit-mask-image:linear-gradient(90deg,#000 75%,transparent);mask-image:linear-gradient(90deg,#000 75%,transparent)}
+#nx{position:fixed;inset:0;z-index:60;background:rgba(0,0,0,.45);display:none;align-items:flex-start;justify-content:center;padding:10vh 16px}
+#nx>div{width:100%;max-width:420px;max-height:75vh;overflow:auto;background:rgba(40,36,33,.96);border:1px solid rgba(255,255,255,.25);border-radius:24px;padding:16px}
+#nx h4{font-size:11px;opacity:.6;margin:12px 0 4px}
+#nx .r{display:block;width:100%;text-align:left;padding:9px 12px;border-radius:12px;font-size:14px}
+#nx .r:hover{background:rgba(255,255,255,.12)}
+#nx input{width:100%;padding:10px 14px;border-radius:14px;background:#0005;outline:none;font-size:14px}
+
+
+#message-feed :is(.bubble-incoming,[class*=bubble-outgoing],.sticker-card){transition:filter .2s;position:relative}
+:is(.nx-bb,.nx-away) #message-feed :is(.bubble-incoming,[class*=bubble-outgoing]):not(.sticker-card,.p-3,.nx-open){filter:blur(7px);cursor:pointer}
+:is(.nx-bb,.nx-away) #message-feed :is(.sticker-card,.p-3):not(.nx-open){cursor:pointer}
+:is(.nx-bb,.nx-away) #message-feed :is(.sticker-card,.p-3):not(.nx-open)>*{filter:blur(9px)}
+:is(.nx-bb,.nx-away) #message-feed :is(.sticker-card,.p-3):not(.nx-open)::after{content:'Klik untuk lihat';position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:600;color:#fff;text-shadow:0 1px 4px #000}
+:is(.nx-bp,.nx-away) #chat-list-container p:not(.nx-open){filter:blur(5px);cursor:pointer}
+#nx-eye{width:36px;height:36px;border-radius:99px;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;background:rgba(255,255,255,.12)}
+#nx-eye.on{background:#fff;color:#000}
+.nx-sw{display:flex;justify-content:space-between;gap:12px;width:100%;text-align:left;padding:14px 16px;margin-top:8px;border-radius:16px;background:rgba(255,255,255,.1);font-size:13px}
+
+
+#nx-out{position:fixed;inset:0;z-index:80;display:none;align-items:center;justify-content:center;padding:24px;background:#1c1917;color:#fff;text-align:center}
+#nx-out button,.nx-logout{padding:12px 20px;border-radius:14px;font-size:14px;font-weight:600;background:rgba(255,255,255,.14);color:#fff}
+#nx-out .red,.nx-logout{background:#dc2626}
+.nx-logout{width:100%;margin-top:12px}
+
+
+#nx-login{position:fixed;inset:0;z-index:90;display:none;overflow:auto;background:#e4e4e4;color:#111;font-family:Poppins,system-ui,sans-serif;padding:max(16px,env(safe-area-inset-top)) 16px max(16px,env(safe-area-inset-bottom))}
+#nx-login .card{margin:auto;width:100%;max-width:900px;display:grid;grid-template-columns:1fr 1fr;background:#fff;border-radius:18px;padding:10px}
+#nx-login .art{border-radius:12px;min-height:540px;padding:24px 28px;display:flex;flex-direction:column;justify-content:space-between;background:radial-gradient(circle at 55% 68%,#ee8250 0,transparent 45%),radial-gradient(circle at 15% 95%,#f3a268,transparent 45%),radial-gradient(circle at 25% 25%,#e3b5a8,transparent 55%),#f6ead9}
+#nx-login .logo{font-weight:600;font-size:26px;letter-spacing:-.03em}
+#nx-login .art h2{font-size:26px;line-height:1.3;margin-top:8px}
+#nx-login .side{align-self:center;width:100%;max-width:330px;margin:0 auto;padding:28px 16px}
+#nx-login h1{font-size:27px;font-weight:600;letter-spacing:-.02em}
+#nx-login .sub{font-size:12px;color:#777;margin:6px 0 20px}
+#nx-login label{display:block;font-size:12px;margin-top:12px}
+#nx-login .field{display:flex;align-items:center;border:1px solid #ddd;border-radius:4px;margin-top:5px}
+#nx-login input{flex:1;min-width:0;padding:11px 12px;font-size:16px;background:transparent;color:#111;outline-offset:-2px}
+#nx-login .eye{padding:0 12px;font-size:11px;color:#666}
+#nx-login .go{width:100%;margin-top:22px;padding:12px;border-radius:5px;background:#0b0914;color:#fff;font-size:13px;box-shadow:0 10px 24px #0004}
+#nx-login .or{text-align:center;font-size:11px;color:#999;margin:24px 0 14px}
+#nx-login .soc{display:flex;gap:10px}
+#nx-login .soc button{flex:1;padding:9px;border:1px solid #eee;background:#fafafa;font-size:12px;font-weight:600}
+#nx-login .msg{min-height:18px;font-size:12px;color:#c2410c;margin-top:10px;text-align:center}
+#nx-login .alt{font-size:12px;text-align:center;color:#888;margin-top:8px}
+#nx-login .alt button{color:#e0672f;font-weight:600}
+@media(max-width:700px){#nx-login .card{grid-template-columns:1fr}#nx-login .art{min-height:180px;padding:18px}#nx-login .art h2{font-size:18px}}
+
+#nx-login [hidden]{display:none!important}
