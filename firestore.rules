@@ -1,0 +1,54 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signedIn() { return request.auth != null; }
+    function me() { return request.auth.uid; }
+
+    match /usernames/{name} {
+      allow get: if signedIn();
+      // hanya bisa dibuat (tidak bisa ditimpa), satu username per akun
+      allow create: if signedIn() && name.matches('^[a-z0-9_.]{3,20}$')
+        && request.resource.data.keys().hasOnly(['uid'])
+        && request.resource.data.uid == me()
+        && getAfter(/databases/$(database)/documents/users/$(me())).data.username == name;
+    }
+    match /users/{uid} {
+      allow get: if signedIn();
+      allow create: if signedIn() && uid == me()
+        && request.resource.data.keys().hasOnly(['username','name'])
+        && getAfter(/databases/$(database)/documents/usernames/$(request.resource.data.username)).data.uid == me();
+      allow update: if signedIn() && uid == me()
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['name'])
+        && request.resource.data.name is string && request.resource.data.name.size() <= 40;
+    }
+    match /chats/{chat} {
+      function member() { return me() in get(/databases/$(database)/documents/chats/$(chat)).data.members; }
+      allow read: if signedIn() && me() in resource.data.members;
+      allow create: if signedIn() && me() in request.resource.data.members
+        && request.resource.data.members.size() == 2
+        && chat == request.resource.data.members[0] + '_' + request.resource.data.members[1]
+        && request.resource.data.keys().hasOnly(['members','lastAt']);
+      allow update: if signedIn() && me() in resource.data.members
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['lastAt']);
+
+      match /messages/{m} {
+        allow read: if signedIn() && member();
+        allow create: if signedIn() && member() && request.resource.data.sender == me()
+          && request.resource.data.type in ['text','sticker','file']
+          && request.resource.data.get('text','').size() <= 4000;
+      }
+      match /files/{file} {
+        allow read: if signedIn() && member();
+        allow create: if signedIn() && member() && request.resource.data.owner == me()
+          && request.resource.data.size <= 5 * 1024 * 1024
+          && request.resource.data.chunks <= 6;
+        match /chunks/{i} {
+          allow read: if signedIn() && member();
+          allow create: if signedIn() && member() && i.matches('^[0-5]$')
+            && get(/databases/$(database)/documents/chats/$(chat)/files/$(file)).data.owner == me()
+            && request.resource.data.data.size() <= 900000;
+        }
+      }
+    }
+  }
+}
