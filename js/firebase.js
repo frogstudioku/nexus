@@ -1,4 +1,13 @@
-import config from './firebase-config.js';
+// Config web Firebase (memang publik; pengamanan ada di Firestore Rules)
+const config = {
+  apiKey: "AIzaSyDnZH19igAnPuN5HBy2r0js1Y0jGf0Nl5k",
+  authDomain: "nexus-12dca.firebaseapp.com",
+  projectId: "nexus-12dca",
+  storageBucket: "nexus-12dca.firebasestorage.app",
+  messagingSenderId: "291502761941",
+  appId: "1:291502761941:web:2745b05b0e3003a7787f5c",
+  measurementId: "G-ZDWYGGE0YE"
+};
 const V='https://www.gstatic.com/firebasejs/13.4.0/';
 const {initializeApp}=await import(V+'firebase-app.js');
 const A=await import(V+'firebase-auth.js');
