@@ -1,4 +1,5 @@
-export default {
+// For Firebase JS SDK v7.20.0 and later, measurementId is optional
+const firebaseConfig = {
   apiKey: "AIzaSyDnZH19igAnPuN5HBy2r0js1Y0jGf0Nl5k",
   authDomain: "nexus-12dca.firebaseapp.com",
   projectId: "nexus-12dca",
