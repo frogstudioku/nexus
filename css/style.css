@@ -246,3 +246,41 @@ body{background:#1f1b19!important;align-items:stretch!important;justify-content:
 .vision-glass-dock nav{flex:1;display:flex;flex-direction:column;align-items:center}
 .vision-glass-dock nav [data-tab=settings]{margin-top:auto}
 #main-window{height:100vh!important;height:100dvh!important;min-height:0!important;max-height:none!important;border-radius:0!important;border:0!important;box-shadow:none!important;background:#26211f!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+
+/* ===== Tema terang (gaya dashboard) ===== */
+body{background:#fff!important;color:#1f2937}
+:is(#main-window,#edit-profile-modal,#new-chat-modal){color:#1f2937}
+:is(#main-window,#edit-profile-modal,#new-chat-modal) [class~="text-white"],:is(#main-window,#edit-profile-modal,#new-chat-modal) [class~="text-white/50"],:is(#main-window,#edit-profile-modal,#new-chat-modal) [class~="text-white/55"],:is(#main-window,#edit-profile-modal,#new-chat-modal) [class~="text-white/60"],:is(#main-window,#edit-profile-modal,#new-chat-modal) [class~="text-white/70"],:is(#main-window,#edit-profile-modal,#new-chat-modal) [class~="text-white/75"],:is(#main-window,#edit-profile-modal,#new-chat-modal) [class~="text-white/80"],:is(#main-window,#edit-profile-modal,#new-chat-modal) [class~="text-white/85"],:is(#main-window,#edit-profile-modal,#new-chat-modal) [class~="text-white/90"]{color:#1f2937!important}
+:is(#main-window,#edit-profile-modal,#new-chat-modal) [class~="text-white/50"],:is(#main-window,#edit-profile-modal,#new-chat-modal) [class~="text-white/55"],:is(#main-window,#edit-profile-modal,#new-chat-modal) [class~="text-white/60"],:is(#main-window,#edit-profile-modal,#new-chat-modal) [class~="text-white/70"],:is(#main-window,#edit-profile-modal,#new-chat-modal) [class~="text-white/75"]{color:#6b7280!important}
+:is(#main-window,#edit-profile-modal,#new-chat-modal) [class*="placeholder-white"]::placeholder{color:#9ca3af!important}
+:is(#main-window,#edit-profile-modal,#new-chat-modal) [class~="bg-white/10"],:is(#main-window,#edit-profile-modal,#new-chat-modal) [class~="bg-white/15"],:is(#main-window,#edit-profile-modal,#new-chat-modal) [class~="bg-white/20"],:is(#main-window,#edit-profile-modal,#new-chat-modal) [class~="bg-white/25"],:is(#main-window,#edit-profile-modal,#new-chat-modal) [class~="bg-black/20"],:is(#main-window,#edit-profile-modal,#new-chat-modal) [class~="bg-black/25"],:is(#main-window,#edit-profile-modal,#new-chat-modal) [class~="bg-black/30"]{background:#eef1f5!important}
+:is(#main-window,#edit-profile-modal,#new-chat-modal) [class~="border-white/10"],:is(#main-window,#edit-profile-modal,#new-chat-modal) [class~="border-white/15"],:is(#main-window,#edit-profile-modal,#new-chat-modal) [class~="border-white/20"],:is(#main-window,#edit-profile-modal,#new-chat-modal) [class~="border-white/25"],:is(#main-window,#edit-profile-modal,#new-chat-modal) [class~="border-white/30"]{border-color:#e5e7eb!important}
+:is(#main-window,#edit-profile-modal,#new-chat-modal) [class*="bg-[#fa5151]"]{color:#fff!important}
+:is(#main-window,#edit-profile-modal,#new-chat-modal) :is(.hover\:text-white,button):hover{color:#111827}
+#main-window,.vision-glass-window{background:#fff!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;border:0!important;box-shadow:none!important}
+#edit-profile-modal .vision-glass-window,#new-chat-modal .vision-glass-window{border:1px solid #e5e7eb!important;box-shadow:0 20px 60px rgba(16,24,40,.2)!important}
+.vision-sidebar-tint{background:#f5f6f8!important;border:0!important;border-left:1px solid #e5e7eb!important}
+@media(min-width:768px){#chat-workspace-view{flex-direction:row-reverse}.vision-sidebar-tint{width:360px!important}}
+.vision-pill-input{background:#fff!important;border:1px solid #e5e7eb!important;box-shadow:none!important}
+.vision-pill-input:focus-within{border-color:#2f6df6!important;box-shadow:0 0 0 3px #2f6df622!important}
+.vision-chat-row{background:#fff;box-shadow:0 1px 3px rgba(16,24,40,.08);margin-bottom:10px;padding:12px!important}
+.vision-chat-row:hover:not(.active-chat){background:#fafbfc}
+.vision-chat-row.active-chat{background:#eef4ff!important;box-shadow:inset 3px 0 0 #2f6df6,0 1px 3px rgba(16,24,40,.08)!important}
+.bubble-incoming{background:#f1f3f5!important;border:0!important;box-shadow:none!important;backdrop-filter:none!important}
+:is(.bubble-outgoing,.bubble-outgoing-blue,.bubble-outgoing-purple){background:#2f6df6!important;border:0!important;box-shadow:none!important}
+:is(#main-window,#edit-profile-modal,#new-chat-modal) :is(.bubble-outgoing,.bubble-outgoing-blue,.bubble-outgoing-purple),:is(#main-window,#edit-profile-modal,#new-chat-modal) :is(.bubble-outgoing,.bubble-outgoing-blue,.bubble-outgoing-purple) *{color:#fff!important}
+.sticker-card{background:#f1f3f5!important;border:0!important;box-shadow:none!important;backdrop-filter:none!important}
+#sticker-popover{background:#fff!important;border-color:#e5e7eb!important;box-shadow:0 12px 40px rgba(16,24,40,.18)!important}
+#main-window button[onclick="handleSendMessage()"]{background:#2f6df6!important;color:#fff!important}
+#nx-eye{background:#eef1f5}#nx-eye.on{background:#2f6df6;color:#fff}
+/* Menu samping */
+.vision-glass-dock{background:#fff!important;backdrop-filter:none!important;width:76px;box-sizing:border-box;border-right:1px solid #e5e7eb!important}
+.vision-glass-dock nav button:not(.bg-white){color:#9ca3af!important}
+.vision-glass-dock nav button:not(.bg-white):hover{color:#2f6df6!important;background:#f1f5ff}
+.dock-nav-btn.bg-white{background:#e8f0ff!important;color:#2f6df6!important;box-shadow:none!important}
+.dock-nav-btn.bg-white::before{left:auto;right:-16px;width:3px;height:30px;border-radius:3px 0 0 3px;background:#2f6df6}
+.dock-nav-btn.bg-white::after,.vision-glass-dock .tip::after{color:#2f6df6}
+.dock-line{background:#e5e7eb!important}
+/* Dialog cari / notifikasi */
+#nx>div{background:#fff;color:#1f2937;border-color:#e5e7eb;box-shadow:0 20px 60px rgba(16,24,40,.2)}
+#nx input{background:#f3f4f6}#nx .r:hover{background:#f3f4f6}
