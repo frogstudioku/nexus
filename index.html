@@ -631,7 +631,7 @@
   </div>
  </div>
 </div>
-<script>addEventListener('error',function(e){var m=document.getElementById('lg-msg');if(m&&!m.textContent)m.textContent='Gagal memuat aplikasi: '+(e.message||(e.target&&e.target.src)||'cek js/firebase-config.js')},true)</script>
+<script>addEventListener('error',function(e){var m=document.getElementById('lg-msg');var t=e.target;if(t&&t!==window&&t.tagName!=='SCRIPT')return;if(m&&!m.textContent)m.textContent='Gagal memuat aplikasi: '+(e.message||(e.target&&e.target.src)||'cek js/firebase-config.js')},true)</script>
 <script src="js/app.js"></script>
 <script src="js/ui.js"></script>
 <script type="module" src="js/firebase.js"></script>
