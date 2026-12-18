@@ -618,19 +618,20 @@
   <div class="art"><div class="logo">Nexus</div><div><small>Kini lebih mudah</small><h2>Satu ruang pribadi untuk obrolan dan berkas Anda.</h2></div></div>
   <div class="side">
    <div class="logo" style="color:#e8743f">Nexus</div>
-   <h1 id="lg-title"></h1>
+   <h1 id="lg-title">Masuk</h1>
    <p class="sub">Akses obrolan dan berkas Anda kapan saja, di mana saja.</p>
    <div id="lg-userwrap" hidden><label for="lg-user">Username</label><div class="field"><input id="lg-user" type="text" placeholder="mis. budi_123" autocomplete="username" autocapitalize="none" spellcheck="false"></div></div>
    <label for="lg-mail">Email</label><div class="field"><input id="lg-mail" type="email" placeholder="nama@email.com" autocomplete="email" required></div>
    <label for="lg-pass">Kata sandi</label><div class="field"><input id="lg-pass" type="password" placeholder="Minimal 6 karakter" minlength="6" required><button type="button" class="eye" id="lg-eye">Lihat</button></div>
-   <button type="button" class="go" id="lg-go"></button>
+   <button type="button" class="go" id="lg-go">Masuk</button>
    <p class="msg" id="lg-msg" role="alert"></p>
    <div class="or">atau lanjutkan dengan</div>
    <div class="soc"><button type="button">Google</button></div>
-   <p class="alt"><span id="lg-q"></span> <button type="button" id="lg-sw"></button></p>
+   <p class="alt"><span id="lg-q">Belum punya akun?</span> <button type="button" id="lg-sw">Daftar</button></p>
   </div>
  </div>
 </div>
+<script>addEventListener('error',function(e){var m=document.getElementById('lg-msg');if(m&&!m.textContent)m.textContent='Gagal memuat aplikasi: '+(e.message||(e.target&&e.target.src)||'cek js/firebase-config.js')},true)</script>
 <script src="js/app.js"></script>
 <script src="js/ui.js"></script>
 <script type="module" src="js/firebase.js"></script>
